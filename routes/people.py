@@ -13,6 +13,12 @@ def all_person():
 @people_bp.route("/people", methods =['POST'])
 def create_person():
     data = request.get_json()
+    
+    if "name" not in data or "email" not in data :
+        return {
+            "message" : "Fill up field requirements"
+        }, 400
+    
     person = Person(name=data["name"], email=data["email"])
     db.session.add(person)
     db.session.commit()
@@ -26,6 +32,12 @@ def get_person(id):
 @people_bp.route("/people/<int:id>", methods=['PUT'])
 def update_person(id):
     data = request.get_json()
+
+    if "name" not in data or "email" not in data :
+        return {
+            "message" : "Fill up field requirements"
+        }, 400
+
     person = Person.query.get_or_404(id)
 
     person.name = data["name"]
