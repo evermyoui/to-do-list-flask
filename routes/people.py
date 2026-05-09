@@ -30,7 +30,18 @@ def update_person(id):
 
     person.name = data["name"]
     person.email = data["email"]
-    
+
     db.session.commit()
 
     return PersonSchema().dump(person)
+
+@people_bp.route("/people/<int:id>", methods=['DELETE'])
+def delete_person(id):
+    person = Person.query.get_or_404(id)
+
+    db.session.delete(person)
+    db.session.commit()
+
+    return {
+        "message" : "Person deleted"
+    }
