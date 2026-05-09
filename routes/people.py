@@ -6,9 +6,9 @@ from extensions import db
 people_bp = Blueprint("people", __name__)
 
 @people_bp.route("/people")
-def all_people():
-    people = Person.query.all()
-    return PersonSchema(many=True).dump(people)
+def all_person():
+    person = Person.query.all()
+    return PersonSchema(many=True).dump(person)
 
 @people_bp.route("/people", methods =['POST'])
 def create_person():
@@ -21,4 +21,16 @@ def create_person():
 @people_bp.route("/people/<int:id>")
 def get_person(id):
     person = Person.query.get_or_404(id)
+    return PersonSchema().dump(person)
+
+@people_bp.route("/people/<int:id>", methods=['PUT'])
+def update_person(id):
+    data = request.get_json()
+    person = Person.query.get_or_404(id)
+
+    person.name = data["name"]
+    person.email = data["email"]
+    
+    db.session.commit()
+
     return PersonSchema().dump(person)
