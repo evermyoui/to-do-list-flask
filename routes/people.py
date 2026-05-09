@@ -17,3 +17,8 @@ def create_person():
     db.session.add(person)
     db.session.commit()
     return PersonSchema().dump(person)
+
+@people_bp.route("/people/<int:id>")
+def get_person(id):
+    person = Person.query.get_or_404(id)
+    return PersonSchema().dump(person)
