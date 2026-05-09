@@ -20,6 +20,18 @@ def create_app():
         return {
             "message" : "hello world"
         }
+    
+    @app.errorhandler(404)
+    def not_found(e):
+        return {
+            "message" : "Not found"
+        }, 404
+    
+    @app.errorhandler(500)
+    def internal_error(e):
+        return {
+            "message" : "Something went wrong on server"
+        }, 500
     return app
 
 if __name__ == "__main__":
