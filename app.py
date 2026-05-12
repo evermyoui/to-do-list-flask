@@ -1,5 +1,5 @@
 from flask import Flask
-from extensions import db, ma
+from extensions import db, ma, migrate
 from config import Config
 from routes.tasks import task_bp
 from routes.persons import person_bp
@@ -11,6 +11,7 @@ def create_app():
 
     db.init_app(app)
     ma.init_app(app)
+    migrate.init_app(app, db)
 
     with app.app_context():
         db.create_all()
