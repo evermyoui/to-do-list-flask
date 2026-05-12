@@ -3,14 +3,14 @@ from schemas.person import PersonSchema
 from models.person import Person
 from extensions import db
 
-people_bp = Blueprint("people", __name__)
+person_bp = Blueprint("person", __name__)
 
-@people_bp.route("/people")
+@person_bp.route("/person")
 def all_person():
     person = Person.query.all()
     return PersonSchema(many=True).dump(person)
 
-@people_bp.route("/people", methods =['POST'])
+@person_bp.route("/person", methods =['POST'])
 def create_person():
     data = request.get_json()
     
@@ -24,12 +24,12 @@ def create_person():
     db.session.commit()
     return PersonSchema().dump(person)
 
-@people_bp.route("/people/<int:id>")
+@person_bp.route("/person/<int:id>")
 def get_person(id):
     person = Person.query.get_or_404(id)
     return PersonSchema().dump(person)
 
-@people_bp.route("/people/<int:id>", methods=['PUT'])
+@person_bp.route("/person/<int:id>", methods=['PUT'])
 def update_person(id):
     data = request.get_json()
 
@@ -47,7 +47,7 @@ def update_person(id):
 
     return PersonSchema().dump(person)
 
-@people_bp.route("/people/<int:id>", methods=['DELETE'])
+@person_bp.route("/person/<int:id>", methods=['DELETE'])
 def delete_person(id):
     person = Person.query.get_or_404(id)
 
@@ -56,4 +56,4 @@ def delete_person(id):
 
     return {
         "message" : "Person deleted"
-    }
+    }, 200

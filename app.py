@@ -1,7 +1,9 @@
 from flask import Flask
 from extensions import db, ma
 from config import Config
-from routes.people import people_bp
+from routes.persons import person_bp
+from routes.tasks import task_bp
+
 
 def create_app():
     app = Flask(__name__)
@@ -13,13 +15,8 @@ def create_app():
     with app.app_context():
         db.create_all()
 
-    app.register_blueprint(people_bp)
-
-    @app.route("/hello")
-    def hello():
-        return {
-            "message" : "hello world"
-        }
+    app.register_blueprint(person_bp)
+    app.register_blueprint(task_bp)
     
     @app.errorhandler(404)
     def not_found(e):
