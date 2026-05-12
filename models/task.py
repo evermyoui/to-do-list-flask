@@ -5,6 +5,7 @@ class Task(db.Model):
     title = db.Column(db.String, nullable=False)
     description = db.Column(db.String, nullable=False)
     priority = db.Column(db.String, nullable=False, default="Low")
+    completed = db.Column(db.Boolean, nullable=False, default=False)
     person_id = db.Column(db.Integer, db.ForeignKey("persons.id"), nullable=False)
 
     def __str__(self):

@@ -14,7 +14,12 @@ A REST API for managing people and their to-do tasks, built with Flask and SQLAl
 pip install -r requirements.txt
 ```
 
-### Step 2: Run the server
+### Step 2: Initialize migrations
+```
+flask --app app.py db init
+```
+
+### Step 3: Run the server
 ```
 python app.py
 ```
