@@ -58,7 +58,7 @@ POST /person
 
 ### Create a task
 ```
-POST /person/1/task/
+POST /person/person_id/task/
 ```
 ```json
 {
@@ -70,7 +70,7 @@ POST /person/1/task/
 
 ### Update a task
 ```
-PUT /person/1/task/1
+PUT /person/person_id/task/task_id
 ```
 ```json
 {
